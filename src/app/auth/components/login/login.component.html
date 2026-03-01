@@ -1,0 +1,92 @@
+<div id="main">
+  <div class="content">
+    <div class="container">
+      <div class="card">
+        <div class="row">
+          <div class="col-md-7">
+            <img class="img-fluid" src="/assets/login/login-img.png" alt="" />
+          </div>
+
+          <div class="col-md-5">
+            <div
+              class="card text-center d-flex justify-content-center h-100 w-100"
+            >
+              <h3 class="mb-2">Welcome Back</h3>
+              <h5 class="mb-5">Hey! good to see you again</h5>
+              <div class="login-cred">
+                <form [formGroup]="signInForm" (ngSubmit)="Submit()">
+                  <div class="mb-4">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="userName"
+                      placeholder="User Name"
+                      formControlName="username"
+                    />
+
+                    @if (signInForm.get('username')?.invalid && signInForm.get('username')?.touched) {
+                        <div class="validations-wrapper">
+                    @if (signInForm.get('username')?.hasError('required')) {
+                        <small class="validation-text">Username is required</small>
+                    }
+                    @if (signInForm.get('username')?.hasError('pattern')) {
+                        <small class="validation-text">Please enter a valid username</small>
+                    }
+                    </div>
+                }
+                  </div>
+
+                  <div class="pass-wrapper">
+                    <span class="eye-img-wrp">
+                      <img
+                        class="eye-img"
+                        [src]="
+                          showPassword
+                            ? '/assets/login/eye.svg'
+                            : '/assets/login/eye-slash.svg'
+                        "
+                        alt=""
+                        (click)="showPassword = !showPassword"
+                      />
+                    </span>
+                  </div>
+
+                  <div class="mb-4">
+                    <input
+                      [type]="showPassword ? 'text' : 'password'"
+                      class="form-control"
+                      id="password"
+                      placeholder="Password"
+                      formControlName="password"
+                    />
+
+                    <!-- @if (signInForm.get('password')?.invalid && signInForm.get('password')?.touched) {
+                       <div class="validations-wrapper">
+                          @if (signInForm.get('password')?.hasError('required')) {
+                            <small class="validation-text">Password is required</small>
+                    }
+                          @if (signInForm.get('password')?.hasError('pattern')) {
+                            <small class="validation-text">Please enter a valid password</small>
+                    }
+                        </div>
+                    } -->
+
+                      <div class="validations-wrapper">
+                          @if (signInForm.touched && signInForm.errors?.['invalidCredentials']) {
+                            <small class="validation-text">Username and password do not match.</small>
+                          }
+                      </div>
+                  </div>
+
+                  <div class="button">
+                    <button type="submit" class="btn sub-btn">Sign In</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

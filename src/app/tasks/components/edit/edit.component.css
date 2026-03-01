@@ -1,0 +1,8 @@
+@import url("../task-list/task-list.component.css");
+#main {
+  min-height: 100vh;
+}
+.content {
+  margin: auto;
+  width: 650px;
+}

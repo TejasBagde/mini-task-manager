@@ -1,0 +1,237 @@
+<app-header></app-header>
+<div id="main">
+  <div class="content">
+    <div class="container">
+      <div class="row">
+        <div class="col">
+          <div class="card p-4">
+            <h3 class="mb-4">Mini Task Manager</h3>
+
+            <div class="head mb-3 d-flex justify-content-between">
+              <div class="filter-status">
+                <p-autocomplete [(ngModel)]="statusValue" readonly="true" [suggestions]="taskStatus"
+                  (completeMethod)="search($event)" (onSelect)="onStatusSelect($event)" placeholder="Select Status"
+                  [dropdown]="true" field="name" />
+              </div>
+
+              <div class="position-relative">
+                <input type="search" [(ngModel)]="searchTerm" (keyup)="filterData()" class="form-control search h-100"
+                  id="exampleInputEmail1" placeholder="Search" />
+                <img class="search-img" src="/assets/dashboard/search.png" alt="search" />
+              </div>
+
+              <button class="btn add-btn" data-bs-toggle="modal" data-bs-target="#addTask"
+                (click)="commonTaskData('A')">
+                Add Task
+              </button>
+            </div>
+
+            <p-table [value]="taskResponseList" [tableStyle]="{ 'min-width': '50rem' }" dataKey="id"
+              rowReorderMode="single" (onRowReorder)="onRowReorder($event)">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th style="width: 3rem">
+                    <i class="pi pi-spin pi-cog" style="font-size: 2rem"></i>
+                  </th>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Assigned To</th>
+                  <th>Due Date</th>
+                  <th>Action</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-task let-rowIndex="rowIndex">
+                <tr [pReorderableRow]="rowIndex">
+                  <td>
+                    <div pRowReorderHandle style="cursor: move">
+                      <!-- <img style="width: 30px;"
+                        src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt=""> -->
+                      <i class="pi pi-bars pi-cog" style="font-size: 30px"></i>
+                    </div>
+                  </td>
+                  <td>{{ rowIndex + 1 }}</td>
+                  <td>{{ task.title }}</td>
+                  <td>{{ task.description }}</td>
+                  <td class="d-flex align-items-center icon-td">
+                    @if (getStatusName(task.status) === 'To Do') {
+                    <img class="status-icons" src="/assets/dashboard/yellow.png" alt="" />
+                    }@else if (getStatusName(task.status) === 'In Progress') {
+                    <img class="status-icons" src="/assets/dashboard/orange.png" alt="" />
+                    }@else if (getStatusName(task.status) === 'Done'){
+                    <img class="status-icons" src="/assets/dashboard/green1.png" alt="" />
+                    }
+                    {{ getStatusName(task.status) }}
+                  </td>
+                  <td>{{ task.assignedTo }}</td>
+                  <td>{{ task.dueDate | date : "MMM d, y" }}</td>
+                  <td>
+                    <span class="icon-wrap me-3" (click)="commonTaskData('U', task)"><img
+                        src="/assets/dashboard/edit-infor.png" alt="" /></span>
+                    @if(userRole === 'Admin'){
+                    <span class="icon-wrap" (click)="commonTaskData('D', task)"><img src="/assets/dashboard/delete.png"
+                        alt="" /></span>
+                    }
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+
+            @if (taskResponseList.length === 0) {
+            <div class="no-data">
+              <h2>No data found</h2>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="addTask" data-bs-backdrop="static" #openTaskEdit>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-main">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">
+          @if (updateTask===true) {Update} @else{Add} Your Task
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" #removeTaskForm
+          (click)="clearAddTask()"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="addTaskForm" (ngSubmit)="submitData()">
+          <div class="row">
+            <div class="col-6">
+              <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control" formControlName="title" id="title" placeholder="Enter title" />
+
+                @if (addTaskForm.get('title')?.invalid &&
+                addTaskForm.get('title')?.touched) {
+                <div class="validations-wrapper">
+                  @if (addTaskForm.get('title')?.hasError('required')) {
+                  <small class="validation-text">Title is required</small>
+                  }
+                  <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                <small class="validation-text">Please enter a valid username</small>
+                            } -->
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="mb-3">
+                <label for="status" class="form-label">Status</label>
+
+                <!-- <input type="text" class="form-control" formControlName="status" id="status" placeholder="Enter status"> -->
+
+                <p-select formControlName="status" [options]="taskStatus" optionValue="id" optionLabel="name"
+                  placeholder="Select the status" class="w-100" />
+
+                @if (addTaskForm.get('status')?.invalid &&
+                addTaskForm.get('status')?.touched) {
+                <div class="validations-wrapper">
+                  @if (addTaskForm.get('status')?.hasError('required')) {
+                  <small class="validation-text">Status is required</small>
+                  }
+                  <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="mb-3">
+                <label for="assignedTo" class="form-label">AssignedTo</label>
+                <input type="text" class="form-control" formControlName="assignedTo" id="assignedTo"
+                  placeholder="Enter assignedTo" />
+
+                @if (addTaskForm.get('assignedTo')?.invalid &&
+                addTaskForm.get('assignedTo')?.touched) {
+                <div class="validations-wrapper">
+                  @if (addTaskForm.get('assignedTo')?.hasError('required')) {
+                  <small class="validation-text">AssignedTo is required</small>
+                  }
+                  <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="mb-3">
+                <label for="dueDate" class="form-label">DueDate</label>
+                <p-datepicker formControlName="dueDate" [iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay"
+                  placeholder="Enter Due Date" />
+
+                @if (addTaskForm.get('dueDate')?.invalid &&
+                addTaskForm.get('dueDate')?.touched) {
+                <div class="validations-wrapper">
+                  @if (addTaskForm.get('dueDate')?.hasError('required')) {
+                  <small class="validation-text">DueDate is required</small>
+                  }
+                  <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <input type="text" class="form-control" formControlName="description" id="description"
+                  placeholder="Enter description" />
+
+                @if (addTaskForm.get('description')?.invalid &&
+                addTaskForm.get('description')?.touched) {
+                <div class="validations-wrapper">
+                  @if (addTaskForm.get('description')?.hasError('required')) {
+                  <small class="validation-text">Description is required</small>
+                  }
+                  <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-3">
+            <button type="submit" class="btn submit-btn">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="deleteTaskModal" data-bs-backdrop="static" #deleteTaskModal>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-main">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">
+          Delete Your Task
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" #removeDelModal></button>
+      </div>
+      <div class="modal-body m-auto">
+        <h5 class="mb-4 text-center">
+          Are you sure you want <br />
+          to delete this task ?
+        </h5>
+
+        <button class="btn submit-btn del-btn m-auto d-flex" (click)="submitData()">
+          Yes
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

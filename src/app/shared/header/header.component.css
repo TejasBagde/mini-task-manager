@@ -1,0 +1,14 @@
+header {
+  padding: 10px;
+  background: #1d444f;
+  color: #fff;
+}
+.nav-title {
+  margin: 0px;
+  cursor: pointer;
+}
+.user-name {
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid #fff;
+}

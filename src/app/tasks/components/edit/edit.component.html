@@ -1,0 +1,158 @@
+<div id="main">
+  <app-header></app-header>
+
+  <div class="content">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <h3 class="text-center mb-4">Update Task</h3>
+          <div class="card p-4">
+            <form [formGroup]="addTaskForm" (ngSubmit)="updateTask()">
+              <div class="row">
+                <div class="col-6">
+                  <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="title"
+                      id="title"
+                      placeholder="Enter title"
+                    />
+
+                    @if (addTaskForm.get('title')?.invalid &&
+                    addTaskForm.get('title')?.touched) {
+                    <div class="validations-wrapper">
+                      @if (addTaskForm.get('title')?.hasError('required')) {
+                      <small class="validation-text">Title is required</small>
+                      }
+                      <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                <small class="validation-text">Please enter a valid username</small>
+                            } -->
+                    </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="mb-3">
+                    <label for="status" class="form-label">Status</label>
+
+                    <!-- <input type="text" class="form-control" formControlName="status" id="status" placeholder="Enter status"> -->
+
+                    <p-select
+                      formControlName="status"
+                      [options]="taskStatus"
+                      optionValue="id"
+                      optionLabel="name"
+                      placeholder="Select the status"
+                      class="w-100"
+                    />
+
+                    @if (addTaskForm.get('status')?.invalid &&
+                    addTaskForm.get('status')?.touched) {
+                    <div class="validations-wrapper">
+                      @if (addTaskForm.get('status')?.hasError('required')) {
+                      <small class="validation-text">Status is required</small>
+                      }
+                      <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                    </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="mb-3">
+                    <label for="assignedTo" class="form-label"
+                      >AssignedTo</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="assignedTo"
+                      id="assignedTo"
+                      placeholder="Enter assignedTo"
+                    />
+
+                    @if (addTaskForm.get('assignedTo')?.invalid &&
+                    addTaskForm.get('assignedTo')?.touched) {
+                    <div class="validations-wrapper">
+                      @if (addTaskForm.get('assignedTo')?.hasError('required'))
+                      {
+                      <small class="validation-text"
+                        >AssignedTo is required</small
+                      >
+                      }
+                      <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                    </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="mb-3">
+                    <label for="dueDate" class="form-label">DueDate</label>
+
+                    <p-datepicker
+                      formControlName="dueDate"
+                      [iconDisplay]="'input'"
+                      [minDate]="minDate"
+                      [showIcon]="true"
+                      inputId="icondisplay"
+                    />
+
+                    @if (addTaskForm.get('dueDate')?.invalid &&
+                    addTaskForm.get('dueDate')?.touched) {
+                    <div class="validations-wrapper">
+                      @if (addTaskForm.get('dueDate')?.hasError('required')) {
+                      <small class="validation-text">DueDate is required</small>
+                      }
+                      <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                    </div>
+                    }
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="mb-3">
+                    <label for="description" class="form-label"
+                      >Description</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="description"
+                      id="description"
+                      placeholder="Enter description"
+                    />
+
+                    @if (addTaskForm.get('description')?.invalid &&
+                    addTaskForm.get('description')?.touched) {
+                    <div class="validations-wrapper">
+                      @if (addTaskForm.get('description')?.hasError('required'))
+                      {
+                      <small class="validation-text"
+                        >Description is required</small
+                      >
+                      }
+                      <!-- @if (addTaskForm.get('title')?.hasError('pattern')) {
+                                    <small class="validation-text">Please enter a valid username</small>
+                                } -->
+                    </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-center mt-3">
+                <button type="submit" class="btn submit-btn">Submit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

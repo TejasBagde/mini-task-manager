@@ -1,0 +1,30 @@
+/* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+.btn {
+  padding: 7px 20px;
+  color: #fff;
+}
+.validation-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #dc3545;
+}
+.validations-wrapper {
+  text-align: left;
+  margin: 5px;
+}
+.icon-wrap {
+  cursor: pointer;
+}
+
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
